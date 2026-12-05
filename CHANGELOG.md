@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Replace the 19 saturated theme swatches with 12 calm named palettes (old choices migrate to the nearest one), add an inline HSL/HEX colour editor with recent colours and a contrast warning, and optional light-mode surface colours. ([#70](https://github.com/Reese-max/MaterialYouNewTab/pull/70))
+- Pick a countdown's icon from line icons (calendar plus book, notes, school, heart, star, work, map, home, music, photo, game, cake, plane and hospital) instead of typing an emoji; existing emoji countdowns keep working. ([#73](https://github.com/Reese-max/MaterialYouNewTab/pull/73), [#74](https://github.com/Reese-max/MaterialYouNewTab/pull/74))
+- Remove weather, the clock and the adaptive icons setting; weather and the clock are reversible removals that keep their code and saved data. ([#51](https://github.com/Reese-max/MaterialYouNewTab/pull/51), [#71](https://github.com/Reese-max/MaterialYouNewTab/pull/71), [#72](https://github.com/Reese-max/MaterialYouNewTab/pull/72))
+- Remove the System settings tab (language selector, backup/restore/reset, accessibility controls). The saved language still applies (Traditional Chinese otherwise). ([#66](https://github.com/Reese-max/MaterialYouNewTab/pull/66))
+- Upstream adopted the fix that stops "What's New" opening on extension reload ([prem-k-r/MaterialYouNewTab@dda0296](https://github.com/prem-k-r/MaterialYouNewTab/commit/dda029633168150d719c40466c4cdcc956c68be1)).
 - Improve manual layout editing with explicit edit mode, large move/resize handles, optional alignment/grid snapping, undo/redo, keyboard adjustments, cancel, and save-and-lock.
 - Add on-device wallpaper palette, contrast, and opacity controls with stable manual positions and image/video fallback. No new permissions or remote analysis.
 - Manage the study encouragement lines: add, edit, tag, turn off and delete your own (up to 2,000, with undo), hide or copy built-in ones, paste or import many at once from text, spreadsheet columns, CSV or JSON with a preview, export to JSON or TXT, and choose which categories the homepage shows. Lines may now wrap to two lines.

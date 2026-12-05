@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Reese-max customized edition</strong><br>
-  A Traditional Chinese-first, Material You-inspired browser dashboard for search, tasks, bookmarks, weather, and workspaces.
+  A Traditional Chinese-first, Material You-inspired browser dashboard for search, bookmarks, countdowns, and workspaces.
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 </p>
 
 > [!IMPORTANT]
-> This repository is a customized fork of [prem-k-r/MaterialYouNewTab](https://github.com/prem-k-r/MaterialYouNewTab). The Chrome Web Store and Mozilla Add-ons listings belong to the upstream project and **do not include Reese-max-specific customizations unless those changes are later accepted upstream**.
+> This repository is a customized fork of [prem-k-r/MaterialYouNewTab](https://github.com/prem-k-r/MaterialYouNewTab). The Chrome Web Store and Mozilla Add-ons listings belong to the upstream project and **do not include Reese-max-specific customizations unless those changes are later accepted upstream** (see [Accepted upstream](#accepted-upstream)).
 
 ## Overview
 
@@ -31,22 +31,25 @@ MYNT replaces the browser New Tab page with a local-first productivity dashboard
 - **Pomodoro + ambient sound** — configurable focus sessions with rain, ocean, white-noise, and campfire audio.
 - **Command palette** — press `Ctrl+K` (`⌘K` on macOS) to launch actions quickly.
 - **Keyboard help** — press `?` outside text fields to open the shortcut guide; use `Alt+1`–`Alt+9` to launch the first nine shortcuts.
-- **Local-first state** — tasks, settings, and workspaces are stored in browser storage.
+- **Event countdowns** — homepage countdown cards with a one-tap line-icon picker.
+- **Calm palettes + colour editor** — 12 low-saturation named palettes, an inline HSL/HEX colour editor, and optional light-mode surface colours.
+- **Local-first state** — settings, countdowns, and workspaces are stored in browser storage.
 
 ## Core features
 
 - Google Search with search bangs and voice typing
-- Material You themes, dark/light/system mode, custom colors, wallpaper, and video background
-- Clock and live weather
+- Named palettes, built-in colour editor, dark/light/system mode, wallpaper, and video background
+- Event countdowns
 - Quick shortcuts with uploaded/URL/SVG custom icons and `Alt+1`–`Alt+9` launching
 - Configurable AI tool launchers with right-click settings access
-- To-Do List
 - Pomodoro timer
 - Workspace presets and multi-tab launchers
 - Sidebar bookmarks and Google Apps launcher
 - Command Palette, keyboard shortcuts, and an in-extension What's New page
-- Accessibility controls including reduced motion, contrast, and text scaling
-- Backup, restore, and local reset controls
+- Respects the OS reduced-motion and forced-colors settings
+
+> [!NOTE]
+> To-Do, weather, the clock and the System settings tab (language selector, backup/restore/reset, accessibility controls) were removed from this edition in November 2026. The code and saved data of the removed homepage components are kept, so they can be restored by editing `scripts/removed-features.js` (weather also needs its `<script>` tag re-added in `index.html`).
 
 ## Version
 
@@ -137,9 +140,9 @@ https://reese-max.github.io/MaterialYouNewTab/
 
 The repository owner enables this once: **Settings → Pages → Build and deployment → Source: GitHub Actions**, then re-run **Deploy web preview** in Actions.
 
-On the tablet, open the address once. On iPad and iPhone a small card shows the two steps (**Share → Add to Home Screen**); in Chrome, Edge and Android it offers a one-tap **Install** button. The installed app opens full screen from its own icon. Add it first and set things up from the Home Screen icon: on iPad and iPhone the Home Screen app keeps its data separately from the browser. Search, shortcuts, AI tools, Pomodoro, encouragement lines, wallpapers, themes, weather, countdowns and backup/restore work as on the desktop. A web page cannot replace the browser's New Tab page, read browser bookmarks or fetch site icons through the extension's favicon permission. Data stays in that browser only; to move your setup, use **Backup** on the desktop and **Restore** on the tablet.
+On the tablet, open the address once. On iPad and iPhone a small card shows the two steps (**Share → Add to Home Screen**); in Chrome, Edge and Android it offers a one-tap **Install** button. The installed app opens full screen from its own icon. Add it first and set things up from the Home Screen icon: on iPad and iPhone the Home Screen app keeps its data separately from the browser. Search, shortcuts, AI tools, Pomodoro, encouragement lines, wallpapers, themes and countdowns work as on the desktop. A web page cannot replace the browser's New Tab page, read browser bookmarks or fetch site icons through the extension's favicon permission. Data stays in that browser only, and this edition no longer has in-app backup/restore, so set the tablet up separately.
 
-平板（iPad 的 Chrome／Safari、Android 平板的 Chrome）不能安裝擴充功能，請改用上方網址的網頁版。第一次打開時，iPad／iPhone 會出現小卡片說明兩個步驟（「分享 → 加入主畫面」），Chrome、Edge 與 Android 則有一鍵「安裝」按鈕；裝好後從自己的圖示全螢幕開啟。建議先加入主畫面再開始設定，因為 iPad／iPhone 上主畫面 App 和瀏覽器的資料是分開的。網頁版無法取代新分頁、讀取瀏覽器書籤或自動抓網站圖示；資料只存在該瀏覽器，可用電腦上的「備份」再到平板「還原」搬過去。
+平板（iPad 的 Chrome／Safari、Android 平板的 Chrome）不能安裝擴充功能，請改用上方網址的網頁版。第一次打開時，iPad／iPhone 會出現小卡片說明兩個步驟（「分享 → 加入主畫面」），Chrome、Edge 與 Android 則有一鍵「安裝」按鈕；裝好後從自己的圖示全螢幕開啟。建議先加入主畫面再開始設定，因為 iPad／iPhone 上主畫面 App 和瀏覽器的資料是分開的。網頁版無法取代新分頁、讀取瀏覽器書籤或自動抓網站圖示；資料只存在該瀏覽器；這個版本已移除內建的備份／還原，平板需要另外設定。
 
 ## Upstream store builds
 
@@ -158,9 +161,7 @@ The Chromium build uses minimal optional permissions:
 - `bookmarks` — requested only when browser bookmark integration is enabled
 - `favicon` — optional Chromium favicon access
 
-MYNT also uses browser storage (`localStorage` and IndexedDB) for interface settings and productivity data. Weather and other optional features may contact their documented third-party services when enabled.
-
-Personal WeatherAPI keys are intentionally excluded from backup exports and must be re-entered after restoring on another browser profile.
+MYNT also uses browser storage (`localStorage` and IndexedDB) for interface settings and productivity data. Optional features may contact their documented third-party services when enabled; the removed weather feature sends no requests to WeatherAPI or IPinfo.
 
 See [privacy-policy.html](./privacy-policy.html) for the in-project disclosure.
 
@@ -225,6 +226,15 @@ This edition contains a real Git merge of `prem-k-r/MaterialYouNewTab` through c
 - [Fork repository](https://github.com/Reese-max/MaterialYouNewTab)
 - [Integration and repair Pull Requests](https://github.com/Reese-max/MaterialYouNewTab/pulls)
 - [In-project feedback page](./docs/feedback.html)
+
+## Accepted upstream
+
+Two contributions from this fork were adopted by the upstream project:
+
+- **Code fix** — "What's New" no longer opens when the extension is reloaded, only when the version actually changes. Landed upstream in [`dda0296`](https://github.com/prem-k-r/MaterialYouNewTab/commit/dda029633168150d719c40466c4cdcc956c68be1) with a `Co-authored-by` credit.
+- **Design idea** — the upstream bookmarks sidebar redesign ([#275](https://github.com/prem-k-r/MaterialYouNewTab/pull/275)) credits this fork for the UI idea. The upstream implementation, including Favorites and the `Alt+B` shortcut, was written by the upstream maintainer.
+
+Everything else in this edition remains fork-only.
 
 ## Upstream attribution
 
